@@ -1,62 +1,74 @@
 import time
 import sys
 
-# Definimos los colores
-VERDE = '\033[92m'
-AZUL = '\033[94m'
+# Colores
 ROJO = '\033[91m'
+AZUL = '\033[94m'
 CIAN = '\033[96m'
-RESET = '\033[0m' # Esto vuelve el texto a la normalidad
+BLANCO = '\033[97m'
+RESET = '\033[0m'
 
-def cuenta_regresiva(segundos):
-    for i in range(segundos, 0, -1):
-        # El texto saldrá en Cian
-        sys.stdout.write(f"\r{CIAN}[!] INICIANDO PROTOCOLO EN: {i}... {RESET}")
+def efecto_escaneo():
+    lineas = [
+        "Analizando patrones biométricos...",
+        "Buscando rastro de ADN arácnido...",
+        "Verificando credenciales de Avenger...",
+        "ACCESO AUTORIZADO."
+    ]
+    for linea in lineas:
+        sys.stdout.write(f"\r{CIAN}[SISTEMA]: {linea}{RESET}")
         sys.stdout.flush()
-        time.sleep(1)
-    print(f"\n\n{VERDE}--- ACCESO AUTORIZADO ---{RESET}\n")
+        time.sleep(1.5)
+    print("\n")
 
-def programa_regalo():
-    print(f"{AZUL}==================================================")
-    print("       SISTEMA DE SEGURIDAD 'AMOR-OS' v3.0        ")
-    print(f"    PROYECTO DE INGENIERÍA: REGALO ESPECIAL       ")
-    print(f"=================================================={RESET}")
+def mostrar_spiderman():
+    # Arte ASCII de la máscara de Spider-Man
+    mascara = f"""
+{ROJO}           ██████████████
+        ████████████████████
+      ████████████████████████
+     ██████████████████████████
+    ████████████████████████████
+    ████████{BLANCO}██████████{ROJO}████████
+    ██████{BLANCO}██████████████{ROJO}██████
+    ████{BLANCO}██████████████████{ROJO}████
+    ████{BLANCO}██████████████████{ROJO}████
+     ████{BLANCO}████████████████{ROJO}████
+      ██████{BLANCO}████████████{ROJO}████
+        ████████{BLANCO}██████{ROJO}██████
+          ██████████████████
+            ██████████████{RESET}
+    """
+    print(mascara)
+
+def programa_principal():
+    print(f"{AZUL}=================================================={RESET}")
+    print(f"{ROJO}       PROTOCOLO 'SENSE-SPIDEY' ACTIVADO          {RESET}")
+    print(f"{AZUL}=================================================={RESET}")
     
-    usuario = input("\nIdentifíquese, Agente: ")
+    nombre = input("\nIdentifícate para continuar: ")
     
-    if "roomer" in usuario.lower():
-        print(f"\n{VERDE}Verificando identidad...{RESET}")
+    if "roomer" in nombre.lower():
+        efecto_escaneo()
+        mostrar_spiderman()
+        
+        print(f"{BLANCO}¡Hola, {ROJO}Peter Parker{BLANCO}! Tu Spider-Sense debería decirte que{RESET}")
+        print(f"{BLANCO}hay una sorpresa esperándote hoy.{RESET}\n")
+        
         time.sleep(1)
+        print(f"{CIAN}--- OBJETIVOS DE LA MISIÓN ---{RESET}")
+        print(f"{VERDE}✔{RESET} Abrir la caja temática personalizada.")
+        print(f"{VERDE}✔{RESET} Ganar todas las partidas de videojuegos.")
+        print(f"{VERDE}✔{RESET} Disfrutar de tu cena favorita.")
         
-        cuenta_regresiva(5)
-        
-        print(f"¡Hola, mi {AZUL} Peluche {RESET} favorito! ❤️")
-        print(f"{CIAN}Has desbloqueado el itinerario secreto de hoy:{RESET}")
-        
-        operaciones = [
-            "1. Desencriptar la caja sorpresa temática.",
-            "2. Sesión intensiva de Gaming.",
-            "3. Protocolo de alimentación: Cena especial.",
-            "4. Maratón de películas en el cuartel general."
-        ]
-        
-        for op in operaciones:
-            time.sleep(1.2)
-            print(f" {VERDE}[OK]{RESET} {op}")
-        
-        print(f"\n{AZUL}--------------------------------------------------")
-        print("  ESTADO DE LA MISIÓN: ESPERANDO POR TI ")
-        print(f"--------------------------------------------------{RESET}")
-        input("\nPresiona ENTER para confirmar...")
-        print(f"\n{VERDE}¡Nos vemos pronto! Att: Tu Ingeniera favorita. 😍{RESET}")
-        
+        print(f"\n{AZUL}__________________________________________________{RESET}")
+        print(f"Firmado: {ROJO}Tu MJ e Ingeniera favorita.{RESET}")
+        input("\n[Presiona ENTER para cerrar el sistema]")
     else:
-        print(f"\n{ROJO}[ERROR] Acceso denegado. El sistema se autodestruirá...{RESET}")
-        time.sleep(1)
-        for i in range(3, 0, -1):
-            print(f"{ROJO}{i}...{RESET}")
-            time.sleep(1)
-        print(f"{CIAN}¡Es broma! Pero busca a María para entrar. 😉{RESET}")
+        print(f"\n{ROJO}ERROR: Usuario no reconocido. Alerta a S.H.I.E.L.D.{RESET}")
+
+# Para que el color VERDE funcione arriba
+VERDE = '\033[92m'
 
 if __name__ == "__main__":
-    programa_regalo()
+    programa_principal()
